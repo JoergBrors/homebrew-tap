@@ -1,0 +1,17 @@
+.DS_Store
+*.log
+*.dmg
+*.pkg
+*.zip
+
+# Never commit credentials
+.env
+*.env
+*.p12
+*.p8
+*.pem
+*.cer
+*.key
+*.keychain
+*.keychain-db
+*.certSigningRequest

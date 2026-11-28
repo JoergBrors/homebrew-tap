@@ -1,0 +1,75 @@
+# Validates casks and formulae. Uses no secrets. Packages are installed only for trusted refs
+# (pushes, manual runs and pull requests from branches of this repository), never for forks.
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-26]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select changed packages
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          all() { git ls-files 'Casks/*.rb' 'Formula/*.rb'; }
+          if [ "$EVENT" = workflow_dispatch ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            all > "$RUNNER_TEMP/packages"
+          elif git diff --name-only "$BASE" HEAD | grep -qE '^(Scripts/|\.github/workflows/)'; then
+            all > "$RUNNER_TEMP/packages"
+          else
+            git diff --name-only --diff-filter=AMR "$BASE" HEAD -- 'Casks/*.rb' 'Formula/*.rb' > "$RUNNER_TEMP/packages"
+          fi
+          echo "Packages to validate:"; cat "$RUNNER_TEMP/packages"
+          echo "count=$(grep -c . "$RUNNER_TEMP/packages" || true)" >> "$GITHUB_OUTPUT"
+      - name: Shell syntax
+        run: for f in Scripts/*.sh; do bash -n "$f"; done
+      - name: Tap this checkout
+        if: steps.select.outputs.count != '0'
+        env:
+          TAP: ${{ github.repository_owner }}/tap-under-test
+        run: |
+          tap="$(echo "$TAP" | tr '[:upper:]' '[:lower:]')"
+          dir="$(brew --repository)/Library/Taps/${tap%/*}/homebrew-${tap#*/}"
+          mkdir -p "$(dirname "$dir")"
+          cp -R "$GITHUB_WORKSPACE" "$dir"
+          # Homebrew only loads packages of third-party taps after explicit trust.
+          if brew commands --quiet | grep -qx trust; then brew trust --tap "$tap"; fi
+          echo "TAP_NAME=$tap" >> "$GITHUB_ENV"
+      - name: Validate
+        if: steps.select.outputs.count != '0'
+        env:
+          TRUSTED: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          install=""
+          [ "$TRUSTED" = true ] && install="--install"
+          while IFS= read -r file; do
+            case "$file" in
+              Casks/*) Scripts/validate-cask.sh $install "$TAP_NAME" "$file" ;;
+              Formula/*) Scripts/validate-formula.sh $install "$TAP_NAME" "$file" ;;
+            esac
+          done < "$RUNNER_TEMP/packages"
+      - name: Nothing to validate
+        if: steps.select.outputs.count == '0'
+        run: echo "No casks or formulae to validate."
