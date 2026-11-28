@@ -1,6 +1,6 @@
 cask "macsnip" do
-  version "1.2.0"
-  sha256 "7ea26b220f7cc20722df5be2808f6a841b20a34dd50dc3e5b3e3b8e6e9b45ea2"
+  version "1.3.0"
+  sha256 "3dc2b2e6213862680c810b68c9c8a7077f655e510e03e98eb5dbbf34ce100415"
 
   url "https://github.com/JoergBrors/mac-snip/releases/download/v#{version}/MacSnip-#{version}-arm64.dmg"
   name "MacSnip"
