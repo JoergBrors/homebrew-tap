@@ -3,8 +3,8 @@
 - Casks point to versioned release files and pin their SHA-256.
 - Applications are expected to be signed with an Apple Developer ID and notarized; the validation workflow checks
   the installed application with `codesign` and `spctl` for trusted changes.
-- This repository holds no signing credentials. Its workflow uses no secrets, and does not install packages from
-  pull requests of forks.
+- This repository holds no signing credentials. Its workflow needs no configured secrets; it uses the read-only
+  job token only for trusted changes and does not install packages from pull requests of forks.
 - Updates arrive as pull requests and are merged manually.
 
 Homebrew asks you to trust third-party taps: a tap's Ruby code runs on your Mac. Read a cask before installing it.

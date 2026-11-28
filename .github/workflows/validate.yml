@@ -1,4 +1,4 @@
-# Validates casks and formulae. Uses no secrets. Packages are installed only for trusted refs
+# Validates casks and formulae. Needs no configured secrets. Packages are installed only for trusted refs
 # (pushes, manual runs and pull requests from branches of this repository), never for forks.
 name: Validate
 
@@ -61,6 +61,8 @@ jobs:
         if: steps.select.outputs.count != '0'
         env:
           TRUSTED: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+          # Read-only job token: avoids the anonymous API rate limit of shared runners. Not given to fork code.
+          HOMEBREW_GITHUB_API_TOKEN: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && github.token || '' }}
         run: |
           install=""
           [ "$TRUSTED" = true ] && install="--install"
