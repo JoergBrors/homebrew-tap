@@ -10,8 +10,8 @@
 
 Command-line tools go to `Formula/<name>.rb` with a `test do` block.
 
-Release automation: an application repository can generate its cask and open the pull request automatically; see
-the scripts in [mac-snip](https://github.com/JoergBrors/mac-snip/tree/main/Scripts/release).
+Release automation: an application repository can generate, test and push its cask automatically (or open a pull
+request); see the scripts in [mac-snip](https://github.com/JoergBrors/mac-snip/tree/main/Scripts/release).
 
 ## Validate locally
 

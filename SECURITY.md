@@ -5,7 +5,9 @@
   the installed application with `codesign` and `spctl` for trusted changes.
 - This repository holds no signing credentials. Its workflow needs no configured secrets; it uses the read-only
   job token only for trusted changes and does not install packages from pull requests of forks.
-- Updates arrive as pull requests and are merged manually.
+- Applications with release automation push their generated cask directly to `main`, after style, audit, download
+  and installation tests in their release pipeline; the *Validate* workflow checks the push again. Other changes
+  arrive as pull requests.
 
 Homebrew asks you to trust third-party taps: a tap's Ruby code runs on your Mac. Read a cask before installing it.
 
