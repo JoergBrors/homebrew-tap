@@ -11,7 +11,7 @@ Offizielles Homebrew-Repository für die macOS-Programme und Kommandozeilenwerkz
 
 | Application | Cask | Version | macOS | CPU | Links |
 | --- | --- | --- | --- | --- | --- |
-| MacSnip – menu bar screenshot tool with on-device image descriptions | `macsnip` | <!-- version:macsnip -->1.3.0<!-- /version --> | 14 Sonoma or newer | Apple silicon | [Repository](https://github.com/JoergBrors/mac-snip) · [Releases](https://github.com/JoergBrors/mac-snip/releases) |
+| MacSnip – menu bar screenshot tool with on-device image descriptions | `macsnip` | <!-- version:macsnip -->1.8.0<!-- /version --> | 14 Sonoma or newer | Apple silicon | [Repository](https://github.com/JoergBrors/mac-snip) · [Releases](https://github.com/JoergBrors/mac-snip/releases) |
 
 ### Command-line utilities
 
@@ -80,7 +80,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 | Programm | Cask | Version | macOS | Prozessor | Links |
 | --- | --- | --- | --- | --- | --- |
-| MacSnip – Bildschirmfoto-Werkzeug für die Menüleiste mit Bildbeschreibung auf dem Mac | `macsnip` | <!-- version:macsnip -->1.3.0<!-- /version --> | 14 Sonoma oder neuer | Apple-Chip | [Repository](https://github.com/JoergBrors/mac-snip) · [Releases](https://github.com/JoergBrors/mac-snip/releases) |
+| MacSnip – Bildschirmfoto-Werkzeug für die Menüleiste mit Bildbeschreibung auf dem Mac | `macsnip` | <!-- version:macsnip -->1.8.0<!-- /version --> | 14 Sonoma oder neuer | Apple-Chip | [Repository](https://github.com/JoergBrors/mac-snip) · [Releases](https://github.com/JoergBrors/mac-snip/releases) |
 
 ### Kommandozeilenwerkzeuge
 
