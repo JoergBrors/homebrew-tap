@@ -1,8 +1,8 @@
 class Mdmerge < Formula
   desc "Merge Markdown files with a clickable table of contents"
   homepage "https://github.com/JoergBrors/mdmerge"
-  url "https://github.com/JoergBrors/mdmerge/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "c0420bef504fec4a59a013b76dbd8757d055ab84ab912ff021e378ba68e06629"
+  url "https://github.com/JoergBrors/mdmerge/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "44140bd9339aac27fbda24cf569fee217f2016ccc2aa165f3b95ebb4745e1870"
   license "MIT"
 
   depends_on :macos
